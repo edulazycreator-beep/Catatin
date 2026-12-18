@@ -49,6 +49,8 @@ fun SettingsScreen(
     onBusiness: (String) -> Unit,
     onCurrency: (symbol: String, country: String) -> Unit,
     onReminders: (Boolean) -> Unit,
+    biometricAvailable: Boolean,
+    onBiometric: (Boolean) -> Unit,
     onPin: (String?) -> Unit,
     onExport: (Uri) -> Unit,
     onImport: (Uri) -> Unit,
@@ -89,6 +91,16 @@ fun SettingsScreen(
             SettingRow("Kunci PIN", if (settings.pinHash != null) "Aktif · ketuk untuk mengubah" else "Nonaktif") {
                 editingPin = true
             }
+            if (settings.pinHash != null && biometricAvailable) {
+                HorizontalDivider(color = C.Line)
+                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Buka dengan sidik jari", fontWeight = FontWeight.SemiBold)
+                        Text("PIN tetap bisa dipakai kapan saja", color = C.Muted, fontSize = 12.sp)
+                    }
+                    Switch(checked = settings.biometricEnabled, onCheckedChange = onBiometric)
+                }
+            }
             HorizontalDivider(color = C.Line)
             Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -110,7 +122,7 @@ fun SettingsScreen(
             SettingRow("Pulihkan dari backup", "Mengganti semua data di HP ini") {
                 importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
             }
-            Text("Catatin 0.1.0", color = C.Muted, fontSize = 12.sp, modifier = Modifier.padding(vertical = 24.dp))
+            Text("Catatin 0.2.0", color = C.Muted, fontSize = 12.sp, modifier = Modifier.padding(vertical = 24.dp))
         }
     }
 
@@ -144,7 +156,7 @@ fun SettingsScreen(
             dismissButton = {
                 Row {
                     if (settings.pinHash != null) TextButton(onClick = { onPin(null); editingPin = false }) {
-                        Text("Hapus PIN", color = C.Debt)
+                        Text("Hapus PIN", color = C.DebtInk)
                     }
                     TextButton(onClick = { editingPin = false }) { Text("Batal") }
                 }
@@ -158,7 +170,7 @@ fun SettingsScreen(
             title = { Text("Pulihkan dari backup?") },
             text = { Text("Semua kontak dan transaksi di HP ini akan diganti dengan isi berkas backup. Tindakan ini tidak bisa dibatalkan.") },
             confirmButton = {
-                TextButton(onClick = { onImport(uri); confirmImport = null }) { Text("Pulihkan", color = C.Debt) }
+                TextButton(onClick = { onImport(uri); confirmImport = null }) { Text("Pulihkan", color = C.DebtInk) }
             },
             dismissButton = { TextButton(onClick = { confirmImport = null }) { Text("Batal") } },
         )

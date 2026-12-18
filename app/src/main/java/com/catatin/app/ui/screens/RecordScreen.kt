@@ -51,6 +51,7 @@ import com.catatin.app.ui.components.BackTopBar
 import com.catatin.app.ui.components.BigButton
 import com.catatin.app.ui.components.DueDatePicker
 import com.catatin.app.ui.components.NumberPad
+import com.catatin.app.ui.components.StrongButton
 import com.catatin.app.ui.theme.C
 import com.catatin.app.util.formatDay
 import com.catatin.app.util.formatMoney
@@ -81,7 +82,7 @@ fun RecordScreen(
     val isCustomer = summary?.contact?.type != ContactType.SUPPLIER
     val debtLabel = if (isCustomer) "Beri utang" else "Ambil barang"
     val payLabel = if (isCustomer) "Terima bayar" else "Bayar"
-    val kindColor = if (kind == TxKind.DEBT) C.Debt else C.Brand
+    val kindColor = if (kind == TxKind.DEBT) C.DebtInk else C.BrandInk
     val after = (summary?.balance ?: 0L) + if (kind == TxKind.DEBT) amount else -amount
 
     fun add(v: Long) { amount = (amount + v).coerceAtMost(MAX_AMOUNT) }
@@ -105,13 +106,13 @@ fun RecordScreen(
                     Avatar(summary.contact.name, 36)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(summary.contact.name, fontWeight = FontWeight.SemiBold)
+                        Text(summary.contact.name, fontWeight = FontWeight.SemiBold, color = C.Ink)
                         Text("Sisa utang ${formatMoney(summary.balance, currency)}", color = C.Muted, fontSize = 12.sp)
                     }
-                    Text("Ganti", color = C.Brand, fontWeight = FontWeight.SemiBold)
+                    Text("Ganti", color = C.BrandInk, fontWeight = FontWeight.SemiBold)
                 } else {
                     Text("Pilih pelanggan atau pemasok", color = C.Muted, modifier = Modifier.weight(1f))
-                    Text("Pilih", color = C.Brand, fontWeight = FontWeight.SemiBold)
+                    Text("Pilih", color = C.BrandInk, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -133,10 +134,17 @@ fun RecordScreen(
             // Nominal
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Nominal", color = C.Muted, fontSize = 13.sp)
+                val shown = formatMoney(amount, currency)
+                // Huruf mengecil untuk nominal panjang agar tidak terpotong di HP kecil.
+                val size = when {
+                    shown.length <= 10 -> 44.sp
+                    shown.length <= 13 -> 36.sp
+                    else -> 30.sp
+                }
                 Text(
-                    formatMoney(amount, currency),
-                    style = MaterialTheme.typography.headlineLarge.copy(fontSize = 42.sp),
-                    color = kindColor, textAlign = TextAlign.Center,
+                    shown,
+                    style = MaterialTheme.typography.headlineLarge.copy(fontSize = size),
+                    color = kindColor, textAlign = TextAlign.Center, maxLines = 1,
                 )
                 if (summary != null && amount > 0) {
                     Text("Sisa utang jadi ${formatMoney(after, currency)}", color = C.Muted, fontSize = 13.sp)
@@ -174,7 +182,7 @@ fun RecordScreen(
                 withThousands = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            BigButton("Simpan", C.Ink, Modifier.fillMaxWidth(), enabled = summary != null && amount > 0) {
+            StrongButton("Simpan", Modifier.fillMaxWidth(), enabled = summary != null && amount > 0) {
                 onSave(contactId, kind, amount, note.ifBlank { null }, today(), if (kind == TxKind.DEBT) due else null)
             }
         }
@@ -234,7 +242,7 @@ private fun ContactPicker(
                 )
                 if (query.isNotBlank() && list.none { it.contact.name.equals(query.trim(), ignoreCase = true) }) {
                     TextButton(onClick = { onCreate(query.trim()) }) {
-                        Text("+ Tambah pelanggan \"${query.trim()}\"", fontWeight = FontWeight.Bold)
+                        Text("+ Tambah pelanggan \"${query.trim()}\"", fontWeight = FontWeight.Bold, color = C.BrandInk)
                     }
                 }
                 LazyColumn(Modifier.heightIn(max = 360.dp)) {

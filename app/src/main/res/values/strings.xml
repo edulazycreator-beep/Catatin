@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Catatin</string>
     <string name="channel_reminder">Pengingat jatuh tempo</string>
+    <string name="widget_desc">Total piutang dan tombol catat cepat</string>
 </resources>

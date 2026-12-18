@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon notifikasi satu warna: siluet buku dengan centang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M6,3h10a2,2 0,0 1,2 2v14a2,2 0,0 1,-2 2H6a1,1 0,0 1,-1 -1V4a1,1 0,0 1,1 -1zM9.2,11.8l-1.2,1.2l3,3l5,-5l-1.2,-1.2l-3.8,3.8z" />
+</vector>
