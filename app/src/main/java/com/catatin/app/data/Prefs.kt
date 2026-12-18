@@ -22,6 +22,7 @@ data class Settings(
     val countryCode: String = "62",
     val pinHash: String? = null,
     val remindersEnabled: Boolean = true,
+    val biometricEnabled: Boolean = false,
 )
 
 class Prefs(private val context: Context) {
@@ -32,6 +33,7 @@ class Prefs(private val context: Context) {
         val country = stringPreferencesKey("country")
         val pin = stringPreferencesKey("pin")
         val reminders = booleanPreferencesKey("reminders")
+        val biometric = booleanPreferencesKey("biometric")
     }
 
     val settings: Flow<Settings> = context.dataStore.data.map { p: Preferences ->
@@ -42,6 +44,7 @@ class Prefs(private val context: Context) {
             countryCode = p[K.country] ?: "62",
             pinHash = p[K.pin],
             remindersEnabled = p[K.reminders] ?: true,
+            biometricEnabled = p[K.biometric] ?: false,
         )
     }
 
@@ -62,6 +65,7 @@ class Prefs(private val context: Context) {
         it[K.country] = country
     }
     suspend fun setReminders(on: Boolean) = context.dataStore.edit { it[K.reminders] = on }
+    suspend fun setBiometric(on: Boolean) = context.dataStore.edit { it[K.biometric] = on }
 
     suspend fun setPin(pin: String?) = context.dataStore.edit {
         if (pin == null) {

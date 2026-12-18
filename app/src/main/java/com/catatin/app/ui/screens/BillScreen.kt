@@ -108,6 +108,8 @@ fun BillScreen(summary: ContactSummary, settings: Settings, onBack: () -> Unit) 
                 colors = OutlinedTextFieldDefaults.colors(
                     unfocusedContainerColor = Color(0xFFD9FDD3),
                     focusedContainerColor = Color(0xFFD9FDD3),
+                    unfocusedTextColor = Color(0xFF111B21),
+                    focusedTextColor = Color(0xFF111B21),
                 ),
             )
             if (phone == null) {
